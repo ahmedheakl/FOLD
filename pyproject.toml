@@ -1,0 +1,8 @@
+[project]
+name = "fold"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.6", "transformers>=5.0", "datasets", "huggingface_hub", "safetensors", "scikit-learn", "pyyaml", "pillow"]
+
+[tool.setuptools]
+packages = ["fold"]

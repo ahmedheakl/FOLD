@@ -1,0 +1,33 @@
+# One entry per domain: specialist (writer), decision model (d3), its base, how the decision pass starts and trains.
+# kind: verification (the head scores the writer's answer) or choice (the head picks an option).
+gui:      {kind: verification, specialist: Hcompany/Holo-3.1-0.8B,                         decision_model: vllm-sr/d3-lite, base: Qwen/Qwen3.5-0.8B}
+ocr:      {kind: verification, specialist: ATH-MaaS/OvisOCR3,                              decision_model: vllm-sr/d3-lite, base: Qwen/Qwen3.5-0.8B}
+med:      {kind: verification, specialist: OpenMed/Qwen3.5-2B-MedVL,                       decision_model: vllm-sr/d3-nano, base: Qwen/Qwen3.5-2B, epochs: 2}
+emb:      {kind: verification, specialist: Alibaba-DAMO-Academy/RynnBrain1.1-2B,           decision_model: vllm-sr/d3-nano, base: Qwen/Qwen3.5-2B, start: specialist}
+sql:      {kind: verification, specialist: AlioLeuchtmann/qwen-3.5-sql-27B-Distill-2B,     decision_model: vllm-sr/d3-nano, base: Qwen/Qwen3.5-2B, scale: 0.75}
+math:     {kind: verification, specialist: XINLI1997/DN-MOPD-Qwen3.5-2B-teacher-math,      decision_model: vllm-sr/d3-nano, base: Qwen/Qwen3.5-2B}
+search:   {kind: verification, specialist: pantomiman/qwen3.5-0.8b-grpo-musique-m5_1_s44, decision_model: vllm-sr/d3-lite, base: Qwen/Qwen3.5-0.8B}
+code:     {kind: verification, specialist: XINLI1997/DN-MOPD-Qwen3.5-2B-teacher-code,      decision_model: vllm-sr/d3-nano, base: Qwen/Qwen3.5-2B}
+geo:      {kind: choice, specialist: georevis/GeoReVis,                                    decision_model: vllm-sr/d3-nano, base: Qwen/Qwen3.5-2B}
+guipick:  {kind: choice, specialist: Hcompany/Holo-3.1-0.8B,                               decision_model: vllm-sr/d3-lite, base: Qwen/Qwen3.5-0.8B}
+agent:    {kind: choice, specialist: zcyyyds/Qwen3.5-4B-GUI-Edge,                          decision_model: vllm-sr/d3-mini, base: Qwen/Qwen3.5-4B}
+drive:    {kind: choice, specialist: Qwen/Qwen-Drive-1.0-4B,                               decision_model: vllm-sr/d3-mini, base: Qwen/Qwen3.5-4B}
+tool:     {kind: choice, specialist: ajvikram/toolcall-2b,                                 decision_model: vllm-sr/d3-nano, base: Qwen/Qwen3.5-2B}
+safe:     {kind: choice, specialist: astroware/HaloGuard2-Gen-0.8B,                        decision_model: vllm-sr/d3-lite, base: Qwen/Qwen3.5-0.8B}
+fin:      {kind: choice, specialist: tunedtensor/qwen3.5-2b-financial-sentiment,           decision_model: vllm-sr/d3-nano, base: Qwen/Qwen3.5-2B}
+afri:     {kind: choice, specialist: McGill-NLP/AfriqueQwen3.5-4B,                         decision_model: vllm-sr/d3-mini, base: Qwen/Qwen3.5-4B}
+claim:    {kind: choice, specialist: ThakiCloud/FactGuard-4B,                              decision_model: vllm-sr/d3-mini, base: Qwen/Qwen3.5-4B}
+medtext:  {kind: choice, specialist: adi274903/Med-Qwen-3.5-4B-Instruct,                   decision_model: vllm-sr/d3-mini, base: Qwen/Qwen3.5-4B}
+scidoc:   {kind: choice, specialist: maximerivest/paper-classifier-2B-v2,                  decision_model: vllm-sr/d3-nano, base: Qwen/Qwen3.5-2B}
+emotion:  {kind: choice, specialist: OmniDimen/OmniDimen-v2.5-4B-Emotion,                  decision_model: vllm-sr/d3-mini, base: Qwen/Qwen3.5-4B}
+news:     {kind: choice, specialist: kingabzpro/qwen35-small-news-class,                   decision_model: vllm-sr/d3-lite, base: Qwen/Qwen3.5-0.8B}
+ja:       {kind: choice, specialist: Takenoko12345678/Qwen3.5-0.8B-Japanese-SFT-v3,        decision_model: vllm-sr/d3-lite, base: Qwen/Qwen3.5-0.8B}
+fraud:    {kind: choice, specialist: darshanhv296/kavach-lm-qwen3.5-4b,                    decision_model: vllm-sr/d3-mini, base: Qwen/Qwen3.5-4B}
+ar:       {kind: choice, specialist: sovythoslab/SYTHS-1.0,                                decision_model: vllm-sr/d3-nano, base: Qwen/Qwen3.5-2B}
+pl:       {kind: choice, specialist: Synaptivo/Synaps-PL-Small-4B,                         decision_model: vllm-sr/d3-mini, base: Qwen/Qwen3.5-4B}
+el:       {kind: choice, specialist: KIEFERSA/Qwen3.5-2B-Greek,                            decision_model: vllm-sr/d3-nano, base: Qwen/Qwen3.5-2B}
+nli:      {kind: choice, specialist: dleemiller/AbsoluteZero-nli-2b,                       decision_model: vllm-sr/d3-nano, base: Qwen/Qwen3.5-2B}
+# Streaming video: the decision pass runs on the frames seen so far. Open questions are verified, multiple-choice
+# questions use the option head; the proactive domain decides at each frame whether the writer responds.
+stream:   {kind: verification, specialist: ahmedheakl/Stream-Qwen3.5-2B,                  decision_model: vllm-sr/d3-nano, base: Qwen/Qwen3.5-2B}
+proact:   {kind: choice, specialist: Alexislhb/StreamAPD-4B,                               decision_model: vllm-sr/d3-mini, base: Qwen/Qwen3.5-4B}
