@@ -1,33 +1,37 @@
-# One entry per domain: specialist (writer), decision model (d3), its base, how the decision pass starts and trains.
-# kind: verification (the head scores the writer's answer) or choice (the head picks an option).
-gui:      {kind: verification, specialist: Hcompany/Holo-3.1-0.8B,                         decision_model: vllm-sr/d3-lite, base: Qwen/Qwen3.5-0.8B}
-ocr:      {kind: verification, specialist: ATH-MaaS/OvisOCR3,                              decision_model: vllm-sr/d3-lite, base: Qwen/Qwen3.5-0.8B}
-med:      {kind: verification, specialist: OpenMed/Qwen3.5-2B-MedVL,                       decision_model: vllm-sr/d3-nano, base: Qwen/Qwen3.5-2B, epochs: 2}
-emb:      {kind: verification, specialist: Alibaba-DAMO-Academy/RynnBrain1.1-2B,           decision_model: vllm-sr/d3-nano, base: Qwen/Qwen3.5-2B, start: specialist}
-sql:      {kind: verification, specialist: AlioLeuchtmann/qwen-3.5-sql-27B-Distill-2B,     decision_model: vllm-sr/d3-nano, base: Qwen/Qwen3.5-2B, scale: 0.75}
-math:     {kind: verification, specialist: XINLI1997/DN-MOPD-Qwen3.5-2B-teacher-math,      decision_model: vllm-sr/d3-nano, base: Qwen/Qwen3.5-2B}
-search:   {kind: verification, specialist: pantomiman/qwen3.5-0.8b-grpo-musique-m5_1_s44, decision_model: vllm-sr/d3-lite, base: Qwen/Qwen3.5-0.8B}
-code:     {kind: verification, specialist: XINLI1997/DN-MOPD-Qwen3.5-2B-teacher-code,      decision_model: vllm-sr/d3-nano, base: Qwen/Qwen3.5-2B}
-geo:      {kind: choice, specialist: georevis/GeoReVis,                                    decision_model: vllm-sr/d3-nano, base: Qwen/Qwen3.5-2B}
-guipick:  {kind: choice, specialist: Hcompany/Holo-3.1-0.8B,                               decision_model: vllm-sr/d3-lite, base: Qwen/Qwen3.5-0.8B}
-agent:    {kind: choice, specialist: zcyyyds/Qwen3.5-4B-GUI-Edge,                          decision_model: vllm-sr/d3-mini, base: Qwen/Qwen3.5-4B}
-drive:    {kind: choice, specialist: Qwen/Qwen-Drive-1.0-4B,                               decision_model: vllm-sr/d3-mini, base: Qwen/Qwen3.5-4B}
-tool:     {kind: choice, specialist: ajvikram/toolcall-2b,                                 decision_model: vllm-sr/d3-nano, base: Qwen/Qwen3.5-2B}
-safe:     {kind: choice, specialist: astroware/HaloGuard2-Gen-0.8B,                        decision_model: vllm-sr/d3-lite, base: Qwen/Qwen3.5-0.8B}
-fin:      {kind: choice, specialist: tunedtensor/qwen3.5-2b-financial-sentiment,           decision_model: vllm-sr/d3-nano, base: Qwen/Qwen3.5-2B}
-afri:     {kind: choice, specialist: McGill-NLP/AfriqueQwen3.5-4B,                         decision_model: vllm-sr/d3-mini, base: Qwen/Qwen3.5-4B}
-claim:    {kind: choice, specialist: ThakiCloud/FactGuard-4B,                              decision_model: vllm-sr/d3-mini, base: Qwen/Qwen3.5-4B}
-medtext:  {kind: choice, specialist: adi274903/Med-Qwen-3.5-4B-Instruct,                   decision_model: vllm-sr/d3-mini, base: Qwen/Qwen3.5-4B}
-scidoc:   {kind: choice, specialist: maximerivest/paper-classifier-2B-v2,                  decision_model: vllm-sr/d3-nano, base: Qwen/Qwen3.5-2B}
-emotion:  {kind: choice, specialist: OmniDimen/OmniDimen-v2.5-4B-Emotion,                  decision_model: vllm-sr/d3-mini, base: Qwen/Qwen3.5-4B}
-news:     {kind: choice, specialist: kingabzpro/qwen35-small-news-class,                   decision_model: vllm-sr/d3-lite, base: Qwen/Qwen3.5-0.8B}
-ja:       {kind: choice, specialist: Takenoko12345678/Qwen3.5-0.8B-Japanese-SFT-v3,        decision_model: vllm-sr/d3-lite, base: Qwen/Qwen3.5-0.8B}
-fraud:    {kind: choice, specialist: darshanhv296/kavach-lm-qwen3.5-4b,                    decision_model: vllm-sr/d3-mini, base: Qwen/Qwen3.5-4B}
-ar:       {kind: choice, specialist: sovythoslab/SYTHS-1.0,                                decision_model: vllm-sr/d3-nano, base: Qwen/Qwen3.5-2B}
-pl:       {kind: choice, specialist: Synaptivo/Synaps-PL-Small-4B,                         decision_model: vllm-sr/d3-mini, base: Qwen/Qwen3.5-4B}
-el:       {kind: choice, specialist: KIEFERSA/Qwen3.5-2B-Greek,                            decision_model: vllm-sr/d3-nano, base: Qwen/Qwen3.5-2B}
-nli:      {kind: choice, specialist: dleemiller/AbsoluteZero-nli-2b,                       decision_model: vllm-sr/d3-nano, base: Qwen/Qwen3.5-2B}
-# Streaming video: the decision pass runs on the frames seen so far. Open questions are verified, multiple-choice
-# questions use the option head; the proactive domain decides at each frame whether the writer responds.
-stream:   {kind: verification, specialist: ahmedheakl/Stream-Qwen3.5-2B,                  decision_model: vllm-sr/d3-nano, base: Qwen/Qwen3.5-2B}
-proact:   {kind: choice, specialist: Alexislhb/StreamAPD-4B,                               decision_model: vllm-sr/d3-mini, base: Qwen/Qwen3.5-4B}
+# The task models of the paper. The size selects the decision model, which is d3-lite (0.8B), d3-nano (2B) or d3-mini (4B).
+# The decision pass starts from theta_t + tau_d and trains for one epoch unless an entry says otherwise.
+
+# Verification
+gui_grounding:    {task_model: Hcompany/Holo-3.1-0.8B, size: 0.8B, start: task_model}
+ocr:              {task_model: ATH-MaaS/OvisOCR3, size: 0.8B}
+medical_vqa:      {task_model: OpenMed/Qwen3.5-2B-MedVL, size: 2B, epochs: 2}
+embodied:         {task_model: Alibaba-DAMO-Academy/RynnBrain1.1-2B, size: 2B}
+text_to_sql:      {task_model: AlioLeuchtmann/qwen-3.5-sql-27B-Distill-2B, size: 2B}
+math:             {task_model: XINLI1997/DN-MOPD-Qwen3.5-2B-teacher-math, size: 2B}
+search:           {task_model: pantomiman/qwen3.5-0.8b-grpo-musique-m5_1_s44, size: 0.8B}
+code:             {task_model: XINLI1997/DN-MOPD-Qwen3.5-2B-teacher-code, size: 2B}
+
+# Choice
+geospatial:       {task_model: georevis/GeoReVis, size: 2B}
+gui_element:      {task_model: Hcompany/Holo-3.1-0.8B, size: 0.8B, start: task_model}
+gui_agents:       {task_model: zcyyyds/Qwen3.5-4B-GUI-Edge, size: 4B}
+driving:          {task_model: Qwen/Qwen-Drive-1.0-4B, size: 4B}
+safety:           {task_model: astroware/HaloGuard2-Gen-0.8B, size: 0.8B}
+finance:          {task_model: tunedtensor/qwen3.5-2b-financial-sentiment, size: 2B}
+african:          {task_model: McGill-NLP/AfriqueQwen3.5-4B, size: 4B}
+claims:           {task_model: ThakiCloud/FactGuard-4B, size: 4B}
+tool_use:         {task_model: ajvikram/toolcall-2b, size: 2B}
+medical_text:     {task_model: adi274903/Med-Qwen-3.5-4B-Instruct, size: 4B}
+science:          {task_model: maximerivest/paper-classifier-2B-v2, size: 2B}
+emotion:          {task_model: OmniDimen/OmniDimen-v2.5-4B-Emotion, size: 4B}
+news:             {task_model: kingabzpro/qwen35-small-news-class, size: 0.8B}
+japanese:         {task_model: Takenoko12345678/Qwen3.5-0.8B-Japanese-SFT-v3, size: 0.8B}
+fraud:            {task_model: darshanhv296/kavach-lm-qwen3.5-4b, size: 4B}
+arabic:           {task_model: sovythoslab/SYTHS-1.0, size: 2B}
+polish:           {task_model: Synaptivo/Synaps-PL-Small-4B, size: 4B}
+greek:            {task_model: KIEFERSA/Qwen3.5-2B-Greek, size: 2B}
+nli:              {task_model: dleemiller/AbsoluteZero-nli-2b, size: 2B}
+
+# Streaming video. Stream-Qwen3.5-2B is not public yet.
+streaming_qa:     {task_model: ahmedheakl/Stream-Qwen3.5-2B, size: 2B}
+proactive:        {task_model: Alexislhb/StreamAPD-4B, size: 4B}

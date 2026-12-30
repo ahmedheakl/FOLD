@@ -1,5 +1,5 @@
 Fold
 Copyright 2026 the Fold authors
 
-fold/prompt.py and fold/encoder.py follow the prompt format (d3_format.py) and the prompt encoder (d3_runtime.py)
-of the d3 decision models by the vLLM Semantic Router team, licensed under the Apache License, Version 2.0.
+fold/d3.py follows the prompt format (d3_format.py) and the prompt encoder (d3_runtime.py) of the Decision 3.0 models
+by the vLLM Semantic Router team, licensed under the Apache License, Version 2.0.

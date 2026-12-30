@@ -1,8 +1,9 @@
 [project]
 name = "fold"
 version = "0.1.0"
+description = "Adding Decision Capabilities to LLMs with 2-Bit Weight Deltas"
 requires-python = ">=3.10"
-dependencies = ["torch>=2.6", "transformers>=5.0", "datasets", "huggingface_hub", "safetensors", "scikit-learn", "pyyaml", "pillow"]
+dependencies = ["torch>=2.9", "transformers>=5.21", "huggingface_hub", "safetensors", "scikit-learn", "pyyaml", "pillow", "flash-linear-attention"]
 
 [tool.setuptools]
 packages = ["fold"]
