@@ -1,4 +1,5 @@
 # The task models of the paper. The size selects the decision model, which is d3-lite (0.8B), d3-nano (2B) or d3-mini (4B).
+# `base` is given for releases that hold only language weights or an adapter.
 # The decision pass starts from theta_t + tau_d and trains for one epoch unless an entry says otherwise.
 
 # Verification
@@ -8,29 +9,30 @@ medical_vqa:      {task_model: OpenMed/Qwen3.5-2B-MedVL, size: 2B, epochs: 2}
 embodied:         {task_model: Alibaba-DAMO-Academy/RynnBrain1.1-2B, size: 2B}
 text_to_sql:      {task_model: AlioLeuchtmann/qwen-3.5-sql-27B-Distill-2B, size: 2B}
 math:             {task_model: XINLI1997/DN-MOPD-Qwen3.5-2B-teacher-math, size: 2B}
-search:           {task_model: pantomiman/qwen3.5-0.8b-grpo-musique-m5_1_s44, size: 0.8B}
+search:           {task_model: pantomiman/qwen3.5-0.8b-grpo-musique-m5_1_s44, size: 0.8B,
+                    subfolder: step_310/policy/weights/model/consolidated, tokenizer: step_310/policy/tokenizer}
 code:             {task_model: XINLI1997/DN-MOPD-Qwen3.5-2B-teacher-code, size: 2B}
 
 # Choice
-geospatial:       {task_model: georevis/GeoReVis, size: 2B}
+geospatial:       {task_model: georevis/GeoReVis, size: 2B, subfolder: initializer}
 gui_element:      {task_model: Hcompany/Holo-3.1-0.8B, size: 0.8B, start: task_model}
 gui_agents:       {task_model: zcyyyds/Qwen3.5-4B-GUI-Edge, size: 4B}
-driving:          {task_model: Qwen/Qwen-Drive-1.0-4B, size: 4B}
+driving:          {task_model: Qwen/Qwen-Drive-1.0-4B, size: 4B, base: Qwen/Qwen3.5-4B}
 safety:           {task_model: astroware/HaloGuard2-Gen-0.8B, size: 0.8B}
 finance:          {task_model: tunedtensor/qwen3.5-2b-financial-sentiment, size: 2B}
 african:          {task_model: McGill-NLP/AfriqueQwen3.5-4B, size: 4B}
 claims:           {task_model: ThakiCloud/FactGuard-4B, size: 4B}
 tool_use:         {task_model: ajvikram/toolcall-2b, size: 2B}
-medical_text:     {task_model: adi274903/Med-Qwen-3.5-4B-Instruct, size: 4B}
-science:          {task_model: maximerivest/paper-classifier-2B-v2, size: 2B}
+medical_text:     {task_model: adi274903/Med-Qwen-3.5-4B-Instruct, size: 4B, base: Qwen/Qwen3.5-4B}
+science:          {task_model: maximerivest/paper-classifier-2B-v2, size: 2B, base: Qwen/Qwen3.5-2B}
 emotion:          {task_model: OmniDimen/OmniDimen-v2.5-4B-Emotion, size: 4B}
-news:             {task_model: kingabzpro/qwen35-small-news-class, size: 0.8B}
-japanese:         {task_model: Takenoko12345678/Qwen3.5-0.8B-Japanese-SFT-v3, size: 0.8B}
+news:             {task_model: kingabzpro/qwen35-small-news-class, size: 0.8B, base: Qwen/Qwen3.5-0.8B}
+japanese:         {task_model: Takenoko12345678/Qwen3.5-0.8B-Japanese-SFT-v3, size: 0.8B, base: Qwen/Qwen3.5-0.8B}
 fraud:            {task_model: darshanhv296/kavach-lm-qwen3.5-4b, size: 4B}
 arabic:           {task_model: sovythoslab/SYTHS-1.0, size: 2B}
 polish:           {task_model: Synaptivo/Synaps-PL-Small-4B, size: 4B}
 greek:            {task_model: KIEFERSA/Qwen3.5-2B-Greek, size: 2B}
-nli:              {task_model: dleemiller/AbsoluteZero-nli-2b, size: 2B}
+nli:              {task_model: dleemiller/AbsoluteZero-nli-2b, size: 2B, base: Qwen/Qwen3.5-2B}
 
 # Streaming video. Stream-Qwen3.5-2B is not public yet.
 streaming_qa:     {task_model: ahmedheakl/Stream-Qwen3.5-2B, size: 2B}

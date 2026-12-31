@@ -2,10 +2,11 @@ import json
 
 import torch
 from safetensors.torch import load_file
-from transformers import AutoModelForImageTextToText, AutoProcessor
+from transformers import AutoProcessor
 
 from .addon import applied
 from .d3 import encode, prompt
+from .task_model import load_processor, load_task_model
 
 
 class Fold:
@@ -15,9 +16,8 @@ class Fold:
         self.cfg = json.load(open(f"{path}/config.json"))
         self.addon = load_file(f"{path}/addon.safetensors", device=device)
         self.W = self.addon.pop("W").float()
-        self.model = AutoModelForImageTextToText.from_pretrained(self.cfg["task_model"], dtype=torch.bfloat16)
-        self.model.to(device).eval()
-        self.task_processor = AutoProcessor.from_pretrained(self.cfg["task_model"])
+        self.model = load_task_model(self.cfg).to(device).eval()
+        self.task_processor = load_processor(self.cfg)
         self.decision_processor = AutoProcessor.from_pretrained(self.cfg["decision_model"])
 
     @torch.no_grad()

@@ -10,10 +10,11 @@ import yaml
 from huggingface_hub import hf_hub_download, snapshot_download
 from safetensors.torch import load_file, save_file
 from torch import nn
-from transformers import AutoModelForImageTextToText, AutoProcessor
+from transformers import AutoProcessor
 
 from fold.addon import build
 from fold.model import log_probs
+from fold.task_model import load_task_model
 
 DECISION = {"0.8B": "vllm-sr/d3-lite", "2B": "vllm-sr/d3-nano", "4B": "vllm-sr/d3-mini"}
 BATCH, LR = 32, 1e-4
@@ -59,7 +60,7 @@ def load_rows(path):
 def main(domain, data, out, micro):
     cfg = yaml.safe_load(open("domains.yaml"))[domain]
     d3 = DECISION[cfg["size"]]
-    model = AutoModelForImageTextToText.from_pretrained(cfg["task_model"], dtype=torch.bfloat16)
+    model = load_task_model(cfg)
     body = model.model
     task = {k: v.clone() for k, v in body.state_dict().items()}
 
@@ -104,7 +105,8 @@ def main(domain, data, out, micro):
                           {f"model.{k}": v.cuda() for k, v in task.items()})
     os.makedirs(out, exist_ok=True)
     save_file({"W": W.detach(), **addon}, f"{out}/addon.safetensors")
-    json.dump(dict(task_model=cfg["task_model"], decision_model=d3, codes=codes, shapes=shapes), open(f"{out}/config.json", "w"))
+    source = {k: cfg[k] for k in ("task_model", "base", "subfolder", "tokenizer") if k in cfg}
+    json.dump(dict(source, decision_model=d3, codes=codes, shapes=shapes), open(f"{out}/config.json", "w"))
 
 
 if __name__ == "__main__":

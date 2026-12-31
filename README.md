@@ -1,6 +1,6 @@
 <h1 align="center">
   <img src="assets/logo.svg" height="64" align="middle" alt="Fold logo, an origami crane with one green wing">
-  Fold: Adding Decision Capabilities to LLMs with 2-Bit Weight Deltas
+  Fold: Adding Decision Capabilities to LLMs with 2&#8209;Bit Weight Deltas
 </h1>
 
 <p align="center">
