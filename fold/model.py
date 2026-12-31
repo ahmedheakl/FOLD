@@ -1,6 +1,7 @@
-import json
+import json, os
 
 import torch
+from huggingface_hub import snapshot_download
 from safetensors.torch import load_file
 from transformers import AutoProcessor
 
@@ -13,6 +14,8 @@ class Fold:
     """A task model that writes with its own weights and decides with a 2-bit add-on and the decision head W."""
 
     def __init__(self, path, device="cuda"):
+        if not os.path.isdir(path):  # name of a released add-on, for example "safety"
+            path = f"{snapshot_download('ahmedheakl/FOLD', allow_patterns=f'{path}/*')}/{path}"
         self.cfg = json.load(open(f"{path}/config.json"))
         self.addon = load_file(f"{path}/addon.safetensors", device=device)
         self.W = self.addon.pop("W").float()

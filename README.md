@@ -15,7 +15,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/arXiv-soon-b31b1b?logo=arxiv&logoColor=white" alt="Paper, soon on arXiv">
-  <img src="https://img.shields.io/badge/%F0%9F%A4%97%20Add--ons-soon-ffcc4d" alt="2-bit add-ons, soon on Hugging Face">
+  <a href="https://huggingface.co/ahmedheakl/FOLD"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Add--ons-24-ffcc4d" alt="24 add-ons on Hugging Face"></a>
   <a href="domains.yaml"><img src="https://img.shields.io/badge/Task%20models-29-4f46e5" alt="29 task models"></a>
   <a href="#%EF%B8%8F-install"><img src="https://img.shields.io/badge/PyTorch-2.9-ee4c2c?logo=pytorch&logoColor=white" alt="PyTorch 2.9"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-1b7256" alt="Apache 2.0 license"></a>
@@ -29,7 +29,7 @@ A decision model checks the answers of a task model or picks the best of several
 
 ## 📢 News
 
-- **31 Dec 2026** The code is released.
+- **31 Dec 2026** The code and [24 add-ons](https://huggingface.co/ahmedheakl/FOLD) are released.
 
 ## 📑 Contents
 
