@@ -4,11 +4,11 @@
 </h1>
 
 <p align="center">
-  <a href="https://ahmedheakl.github.io/">Ahmed Heakl</a> ·
-  <a href="https://python-arch.github.io/">Abdelrahman Elsayed</a> ·
-  Rania Elbadry ·
-  <a href="https://amshaker.github.io/">Abdelrahman Shaker</a> ·
-  <a href="https://sites.google.com/view/fahadkhans">Fahad Khan</a> ·
+  <a href="https://ahmedheakl.github.io/">Ahmed Heakl</a>,
+  <a href="https://python-arch.github.io/">Abdelrahman Elsayed</a>,
+  <a href="https://rania-hossam.github.io/">Rania Elbadry</a>,
+  <a href="https://amshaker.github.io/">Abdelrahman Shaker</a>,
+  <a href="https://sites.google.com/view/fahadkhans">Fahad Khan</a>,
   <a href="https://salman-h-khan.github.io/">Salman Khan</a><br>
   <a href="https://mbzuai.ac.ae/">Mohamed bin Zayed University of Artificial Intelligence</a>
 </p>
